@@ -2,11 +2,12 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.table.*;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 
 public class AdminDashboardFrame extends JFrame {
 
-    // Color Palette matching the UI
     private static final Color NAVY_HEADER = new Color(18, 46, 99);
     private static final Color BG_LIGHT_GRAY = new Color(241, 244, 249);
     private static final Color TAB_ACTIVE_BLUE = new Color(28, 100, 184);
@@ -17,6 +18,13 @@ public class AdminDashboardFrame extends JFrame {
 
     private JTable loanTable;
     private DefaultTableModel tableModel;
+    
+    private final JPanel contentCardPanel;
+    private final CardLayout cardLayout;
+    
+    private JLabel membersTabLabel;
+    private JLabel contributionsTabLabel;
+    private JLabel loansTabLabel;
 
     public AdminDashboardFrame() {
         setTitle("Admin Dashboard - admin");
@@ -25,10 +33,9 @@ public class AdminDashboardFrame extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // 1. Top Navy Header Bar
         add(createHeaderPanel(), BorderLayout.NORTH);
 
-        // 2. Main Content Area (White top section + Light Gray bottom background)
+        // 2. Main Content Area
         JPanel mainContainer = new JPanel(new BorderLayout());
         mainContainer.setBackground(BG_LIGHT_GRAY);
 
@@ -36,14 +43,22 @@ public class AdminDashboardFrame extends JFrame {
         whiteCardSection.setBackground(Color.WHITE);
         whiteCardSection.setBorder(new MatteBorder(0, 0, 1, 0, BORDER_GRAY));
 
-        // Tabs Bar
         whiteCardSection.add(createTabsPanel(), BorderLayout.NORTH);
 
-        // Center Table & Action Buttons
-        whiteCardSection.add(createReviewLoansBody(), BorderLayout.CENTER);
+        cardLayout = new CardLayout();
+        contentCardPanel = new JPanel(cardLayout);
+        contentCardPanel.setBackground(Color.WHITE);
+
+        contentCardPanel.add(createManageMembersBody(), "MEMBERS");
+        contentCardPanel.add(createManageContributionsBody(), "CONTRIBUTIONS");
+        contentCardPanel.add(createReviewLoansBody(), "LOANS");
+
+        whiteCardSection.add(contentCardPanel, BorderLayout.CENTER);
 
         mainContainer.add(whiteCardSection, BorderLayout.NORTH);
         add(mainContainer, BorderLayout.CENTER);
+        
+        switchTab("LOANS");
     }
 
     private JPanel createHeaderPanel() {
@@ -74,18 +89,50 @@ public class AdminDashboardFrame extends JFrame {
                 new MatteBorder(0, 0, 1, 0, BORDER_GRAY)
         ));
 
-        tabWrapper.add(createTabLabel("Manage Members", false));
-        tabWrapper.add(createTabLabel("Manage Contributions", false));
-        tabWrapper.add(createTabLabel("Review Loans", true));
+        membersTabLabel = createTabLabel("Manage Members", "MEMBERS");
+        contributionsTabLabel = createTabLabel("Manage Contributions", "CONTRIBUTIONS");
+        loansTabLabel = createTabLabel("Review Loans", "LOANS");
+
+        tabWrapper.add(membersTabLabel);
+        tabWrapper.add(contributionsTabLabel);
+        tabWrapper.add(loansTabLabel);
 
         return tabWrapper;
     }
 
-    private JLabel createTabLabel(String text, boolean isActive) {
+    private JLabel createTabLabel(String text, String cardName) {
         JLabel label = new JLabel(text);
         label.setFont(new Font("SansSerif", Font.BOLD, 13));
         label.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        
+        label.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                switchTab(cardName);
+            }
+        });
+        
+        return label;
+    }
 
+    private void switchTab(String cardName) {
+        cardLayout.show(contentCardPanel, cardName);
+        
+        updateTabStyles(membersTabLabel, false);
+        updateTabStyles(contributionsTabLabel, false);
+        updateTabStyles(loansTabLabel, false);
+
+        if (null != cardName) // Highlight active tab
+        switch (cardName) {
+            case "MEMBERS" -> updateTabStyles(membersTabLabel, true);
+            case "CONTRIBUTIONS" -> updateTabStyles(contributionsTabLabel, true);
+            case "LOANS" -> updateTabStyles(loansTabLabel, true);
+            default -> {
+            }
+        }
+    }
+
+    private void updateTabStyles(JLabel label, boolean isActive) {
         if (isActive) {
             label.setForeground(TAB_ACTIVE_BLUE);
             label.setBorder(BorderFactory.createCompoundBorder(
@@ -96,7 +143,20 @@ public class AdminDashboardFrame extends JFrame {
             label.setForeground(TEXT_MUTED);
             label.setBorder(new EmptyBorder(8, 4, 13, 4));
         }
-        return label;
+    }
+
+    private JPanel createManageMembersBody() {
+        JPanel body = new JPanel(new BorderLayout());
+        body.setBackground(Color.WHITE);
+        body.setBorder(new EmptyBorder(24, 24, 24, 24));
+        return body;
+    }
+
+    private JPanel createManageContributionsBody() {
+        JPanel body = new JPanel(new BorderLayout());
+        body.setBackground(Color.WHITE);
+        body.setBorder(new EmptyBorder(24, 24, 24, 24));
+        return body;
     }
 
     private JPanel createReviewLoansBody() {
@@ -105,7 +165,6 @@ public class AdminDashboardFrame extends JFrame {
         body.setBackground(Color.WHITE);
         body.setBorder(new EmptyBorder(24, 24, 24, 24));
 
-        // --- Table Container with Rounded Border ---
         String[] columns = {"Member", "Loan ID", "Type", "Amount", "Date", "Status"};
         Object[][] data = {
                 {"Juan Dela Cruz", "1", "Salary Loan", "5000.00", "2026-11-20", "Pending"}
@@ -129,7 +188,6 @@ public class AdminDashboardFrame extends JFrame {
         loanTable.setSelectionForeground(TEXT_DARK);
         loanTable.setFillsViewportHeight(true);
 
-        // Table Header Styling
         JTableHeader tableHeader = loanTable.getTableHeader();
         tableHeader.setPreferredSize(new Dimension(0, 40));
         tableHeader.setBackground(Color.WHITE);
@@ -151,7 +209,6 @@ public class AdminDashboardFrame extends JFrame {
             }
         });
 
-        // Table Cell Padding & Custom Status Color
         loanTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value,
@@ -175,13 +232,11 @@ public class AdminDashboardFrame extends JFrame {
             }
         });
 
-        // Adjust Column Widths to match proportions
         int[] colWidths = {190, 90, 150, 110, 130, 130};
         for (int i = 0; i < colWidths.length; i++) {
             loanTable.getColumnModel().getColumn(i).setPreferredWidth(colWidths[i]);
         }
 
-        // Wrap table in a rounded-border container aligned left
         JPanel tableBox = new JPanel(new BorderLayout());
         tableBox.setBackground(Color.WHITE);
         tableBox.setBorder(new RoundedBorder(BORDER_GRAY, 8));
@@ -195,7 +250,6 @@ public class AdminDashboardFrame extends JFrame {
         body.add(tableBox);
         body.add(Box.createVerticalStrut(18));
 
-        // --- Action Buttons Row ---
         JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         buttonRow.setBackground(Color.WHITE);
         buttonRow.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -208,7 +262,6 @@ public class AdminDashboardFrame extends JFrame {
         rejectBtn.setFont(new Font("SansSerif", Font.BOLD, 13));
         rejectBtn.setPreferredSize(new Dimension(82, 38));
 
-        // Interactive button behavior
         approveBtn.addActionListener(e -> updateLoanStatus("Approved"));
         rejectBtn.addActionListener(e -> updateLoanStatus("Rejected"));
 
@@ -223,12 +276,11 @@ public class AdminDashboardFrame extends JFrame {
     private void updateLoanStatus(String newStatus) {
         int selectedRow = loanTable.getSelectedRow();
         if (selectedRow == -1) {
-            selectedRow = 0; // Default to first row if none clicked
+            selectedRow = 0; 
         }
         tableModel.setValueAt(newStatus, selectedRow, 5);
     }
 
-    // Custom Rounded Button for modern flat UI look
     static class RoundedButton extends JButton {
         private final Color bgColor;
         private final Color borderColor;
@@ -275,7 +327,6 @@ public class AdminDashboardFrame extends JFrame {
         }
     }
 
-    // Custom Rounded Border for the Table Container
     static class RoundedBorder extends AbstractBorder {
         private final Color color;
         private final int radius;
