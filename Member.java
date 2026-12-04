@@ -37,7 +37,7 @@ public class Member extends User {
     }
     public LoanApplication applyLoan(int loanId, String loanType, BigDecimal amount, String date){
      LoanApplication loan = new LoanApplication (loanId, loanType, amount,date);
-     LoanApplication.add(loan);
+     loanApplication.add(loan);
      return loan; 
     }
      @Override
