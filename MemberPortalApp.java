@@ -45,7 +45,7 @@ class LoginWindow extends JFrame {
         header.setBorder(new EmptyBorder(16, 20, 16, 20));
         JLabel title = new JLabel("Member Portal Login");
         title.setForeground(Color.WHITE);
-        title.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        title.setFont(new Font("Tahoma", Font.BOLD, 16));
         header.add(title);
         add(header, BorderLayout.NORTH);
         
@@ -80,7 +80,7 @@ class LoginWindow extends JFrame {
         JButton loginBtn = new JButton("Login");
         loginBtn.setBackground(NAVY);
         loginBtn.setForeground(Color.WHITE);
-        loginBtn.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        loginBtn.setFont(new Font("Tahoma", Font.BOLD, 13));
         loginBtn.setPreferredSize(new Dimension(240, 38));
         loginBtn.setFocusPainted(false);
         loginBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -130,13 +130,13 @@ class MemberDashboard extends JFrame {
 
         JLabel welcomeLabel = new JLabel("Welcome, " + memberName);
         welcomeLabel.setForeground(Color.WHITE);
-        welcomeLabel.setFont(new Font("Segoe UI", Font.BOLD, 16));
+        welcomeLabel.setFont(new Font("Tahoma", Font.BOLD, 16));
         headerPanel.add(welcomeLabel, BorderLayout.WEST);
 
         JButton logoutBtn = new JButton("Logout");
         logoutBtn.setBackground(Color.WHITE);
         logoutBtn.setForeground(new Color(31, 41, 55));
-        logoutBtn.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        logoutBtn.setFont(new Font("Tahoma", Font.BOLD, 12));
         logoutBtn.setFocusPainted(false);
         logoutBtn.setBorder(new EmptyBorder(8, 18, 8, 18));
         logoutBtn.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -205,14 +205,14 @@ class MemberDashboard extends JFrame {
 
     private void updateTabStyle(JLabel label, boolean active) {
         if (active) {
-            label.setFont(new Font("Segoe UI", Font.BOLD, 13));
+            label.setFont(new Font("Tahoma", Font.BOLD, 13));
             label.setForeground(NAVY);
             label.setBorder(new CompoundBorder(
                 new MatteBorder(0, 0, 3, 0, NAVY),
                 new EmptyBorder(0, 4, 10, 4)
             ));
         } else {
-            label.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            label.setFont(new Font("Arial", Font.PLAIN, 13));
             label.setForeground(new Color(75, 85, 99));
             label.setBorder(new EmptyBorder(0, 4, 13, 4));
         }
@@ -258,14 +258,14 @@ class MemberDashboard extends JFrame {
 
         JTable table = new JTable(model);
         table.setRowHeight(38);
-        table.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        table.setFont(new Font("Arial", Font.PLAIN, 13));
         table.setShowVerticalLines(false);
         table.setGridColor(new Color(229, 231, 235));
 
         JTableHeader header = table.getTableHeader();
         header.setBackground(Color.WHITE);
         header.setForeground(new Color(31, 41, 55));
-        header.setFont(new Font("Segoe UI", Font.BOLD, 13));
+        header.setFont(new Font("Tahoma", Font.BOLD, 13));
         header.setPreferredSize(new Dimension(0, 40));
         ((DefaultTableCellRenderer) header.getDefaultRenderer()).setHorizontalAlignment(JLabel.LEFT);
         
