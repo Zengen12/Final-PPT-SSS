@@ -1,32 +1,37 @@
 package johncarlo;
 
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JTextField;
 
 public class AdminPanell extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminPanell.class.getName());
 
+     private final DefaultTableModel members = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{"ID", "Full Name", "SSS Number", "Email", "Contact"});
+
+    private final DefaultTableModel contributions = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{"Member", "Contribution ID", "Month", "Amount", "Status"});
+
+    private final DefaultTableModel loans = new DefaultTableModel(
+            new Object[][]{},
+            new String[]{"Member", "Loan ID", "Type", "Amount", "Date", "Status"});
+    
     public AdminPanell() {
         initComponents();
         
-        setTitle("SSS Admin DashBoard");
-        setSize(1110,700);
-        setLocationRelativeTo(null);
-        setResizable(true);
-        
-        lblTitle.setText("Admin Dashboard - admin");
-        
-        lblTitle.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 25));
-        
-        lblTitle.setForeground(new java.awt.Color(23, 23, 23));
+        setTitle("SSS Admin Dashboard");
         
         tabAdmin.setBackground(java.awt.Color.WHITE);
         
-        tblMembers.setModel(SSSData.members);
+        tblMembers.setModel(members);
         
-        tblContributions.setModel(SSSData.contributions);
+        tblContributions.setModel(contributions);
         
-        tblLoans.setModel(SSSData.loans);
+        tblLoans.setModel(loans);
         
         tblMembers.setRowHeight(40);
         
@@ -47,10 +52,8 @@ public class AdminPanell extends javax.swing.JFrame {
     }
     
     private void styleButton(javax.swing.JButton btn){
-        btn.setBackground(new java.awt.Color(52, 120, 246));
         
-        btn.setForeground(java.awt.Color.WHITE);
-        btn.setFont(new java.awt.Font("Arial", java.awt.Font.BOLD, 14));
+      
     }
 
     @SuppressWarnings("unchecked")
@@ -115,17 +118,10 @@ public class AdminPanell extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "ID", "Full Name", "SS Number", "Email", "Contact"
+                "ID", "Full Name", "SSS Number", "Email", "Contact"
             }
         ));
         jScrollPane2.setViewportView(tblMembers);
-        if (tblMembers.getColumnModel().getColumnCount() > 0) {
-            tblMembers.getColumnModel().getColumn(0).setHeaderValue("ID");
-            tblMembers.getColumnModel().getColumn(1).setHeaderValue("Full Name");
-            tblMembers.getColumnModel().getColumn(2).setHeaderValue("SS Number");
-            tblMembers.getColumnModel().getColumn(3).setHeaderValue("Email");
-            tblMembers.getColumnModel().getColumn(4).setHeaderValue("Contact");
-        }
 
         btnAddMember.setText("Add Member");
         btnAddMember.addActionListener(this::btnAddMemberActionPerformed);
@@ -140,18 +136,18 @@ public class AdminPanell extends javax.swing.JFrame {
             .addGroup(tabAdminLayout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addGroup(tabAdminLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1007, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 1047, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(tabAdminLayout.createSequentialGroup()
                         .addComponent(btnAddMember)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnDeleteMember)))
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         tabAdminLayout.setVerticalGroup(
             tabAdminLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tabAdminLayout.createSequentialGroup()
-                .addContainerGap(20, Short.MAX_VALUE)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 464, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(tabAdminLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddMember)
@@ -187,18 +183,18 @@ public class AdminPanell extends javax.swing.JFrame {
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 1049, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addComponent(btnAddContribution)
                         .addGap(18, 18, 18)
-                        .addComponent(btnMarkAsPaid)
-                        .addContainerGap(780, Short.MAX_VALUE))))
+                        .addComponent(btnMarkAsPaid)))
+                .addContainerGap(23, Short.MAX_VALUE))
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap(14, Short.MAX_VALUE)
-                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddContribution)
@@ -234,18 +230,18 @@ public class AdminPanell extends javax.swing.JFrame {
             .addGroup(pnlMainnLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addGroup(pnlMainnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 1009, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 1047, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlMainnLayout.createSequentialGroup()
                         .addComponent(btnApprove)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnReject)))
-                .addGap(0, 15, Short.MAX_VALUE))
+                .addGap(0, 24, Short.MAX_VALUE))
         );
         pnlMainnLayout.setVerticalGroup(
             pnlMainnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainnLayout.createSequentialGroup()
-                .addContainerGap(18, Short.MAX_VALUE)
-                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(7, Short.MAX_VALUE)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 461, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlMainnLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnApprove)
@@ -255,12 +251,12 @@ public class AdminPanell extends javax.swing.JFrame {
 
         jTabbedPane1.addTab("Review Loans", pnlMainn);
 
-        jPanel1.setBackground(java.awt.Color.blue);
+        jPanel1.setBackground(new java.awt.Color(0, 0, 102));
 
         lblTitle.setBackground(new java.awt.Color(51, 51, 255));
         lblTitle.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle.setText("Admin DashBoard - admin");
+        lblTitle.setText("Admin Dashboard");
         lblTitle.setMaximumSize(new java.awt.Dimension(4, 4));
         lblTitle.setMinimumSize(new java.awt.Dimension(4, 4));
         lblTitle.setPreferredSize(new java.awt.Dimension(188, 17));
@@ -275,31 +271,28 @@ public class AdminPanell extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addGap(18, 18, 18)
                 .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 502, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 425, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 466, Short.MAX_VALUE)
                 .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21))
+                .addGap(26, 26, 26))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 6, Short.MAX_VALUE))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(24, Short.MAX_VALUE))
+            .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -307,8 +300,7 @@ public class AdminPanell extends javax.swing.JFrame {
                 .addGap(12, 12, 12)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 577, Short.MAX_VALUE)
-                .addGap(28, 28, 28))
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 596, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
@@ -319,7 +311,7 @@ public class AdminPanell extends javax.swing.JFrame {
         
         if (row >= 0){
             
-    SSSData.members.removeRow(row);
+    members.removeRow(row);
     
     JOptionPane.showMessageDialog(this, "Member Deleted!");
     
@@ -331,24 +323,32 @@ public class AdminPanell extends javax.swing.JFrame {
 
     private void btnAddMemberActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddMemberActionPerformed
         
-        String name = JOptionPane.showInputDialog(this, "Enter Full Name:");
-        
-         if (name == null || name.trim().isEmpty()) {
+    JTextField name = new JTextField();
+    JTextField ss = new JTextField();
+    JTextField email = new JTextField();
+    JTextField contact = new JTextField();
+
+    Object[] form = {
+        "Full Name:", name,
+        "SSS Number:", ss,
+        "Email:", email,
+        "Contact Number:", contact
+    };
+
+    int result = JOptionPane.showConfirmDialog(this, form, "Add Member",
+            JOptionPane.OK_CANCEL_OPTION);
+
+    if (result != JOptionPane.OK_OPTION || name.getText().trim().isEmpty()) {
         return;
     }
 
-    String ss = JOptionPane.showInputDialog(this, "Enter SS Number:");
-
-    String email = JOptionPane.showInputDialog(this, "Enter Email:");
-
-    String contact = JOptionPane.showInputDialog(this, "Enter Contact Number:");
-
-    if (ss == null || email == null || contact == null) {
-        return;
-    }
-
-    SSSData.members.addRow(new Object[]{
-        SSSData.members.getRowCount() + 1, name, ss, email, contact});
+    members.addRow(new Object[]{
+        members.getRowCount() + 1,
+        name.getText().trim(),
+        ss.getText().trim(),
+        email.getText().trim(),
+        contact.getText().trim()
+    });
 
     JOptionPane.showMessageDialog(this, "Member Added Successfully!");
 
@@ -356,38 +356,41 @@ public class AdminPanell extends javax.swing.JFrame {
 
     private void btnAddContributionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddContributionActionPerformed
         
-        String member = JOptionPane.showInputDialog(this, "Enter Member Name:");
-        
-        if (member == null || member.trim().isEmpty()){
-            return;
+    JTextField member = new JTextField();
+    JTextField month = new JTextField();
+    JTextField amount = new JTextField();
+
+    Object[] form = {
+        "Member Name:", member,
+        "Month:", month,
+        "Amount:", amount
+    };
+
+    int result = JOptionPane.showConfirmDialog(this, form, "Add Contribution",
+            JOptionPane.OK_CANCEL_OPTION);
+
+    if (result != JOptionPane.OK_OPTION || member.getText().trim().isEmpty()) {
+        return;
+    }
+
+    try {
+        double value = Double.parseDouble(amount.getText().trim());
+
+        if (value <= 0) {
+            throw new NumberFormatException();
         }
-        
-        String month = JOptionPane.showInputDialog(this, "Enter Month:");
-        
-        String amount = JOptionPane.showInputDialog(this, "Enter Amount:");
-        
-        if (month == null || amount == null){
-            return;
-        }
-        
-        try {
-            double value = Double.parseDouble(amount);
-            
-            if (value <= 0){
-                throw new NumberFormatException();
-            }
-            
-        SSSData.contributions.addRow(new Object[]{
-            member,
-        
-        SSSData.contributions.getRowCount() + 1, month, String.format("%.2f", value), "Unpaid"});
-        
+
+        contributions.addRow(new Object[]{
+            member.getText().trim(),
+            contributions.getRowCount() + 1,
+            month.getText().trim(),
+            String.format("%.2f", value), "Unpaid"});
+
         JOptionPane.showMessageDialog(this, "Contribution Added!");
 
-        } catch (NumberFormatException e){
-            
+    } catch (NumberFormatException e) {
         JOptionPane.showMessageDialog(this, "Enter a valid amount!");
-        }
+    }
     }//GEN-LAST:event_btnAddContributionActionPerformed
 
     private void btnMarkAsPaidActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMarkAsPaidActionPerformed
@@ -396,7 +399,7 @@ public class AdminPanell extends javax.swing.JFrame {
         
         if (row >= 0){
       
-    SSSData.contributions.setValueAt("Paid", row, 4);
+    contributions.setValueAt("Paid", row, 4);
     
     JOptionPane.showMessageDialog(this, "Contribution Marked as Paid!");
     
@@ -412,7 +415,7 @@ public class AdminPanell extends javax.swing.JFrame {
         
         if (row >= 0){
             
-    SSSData.loans.setValueAt("Approved", row, 5);
+    loans.setValueAt("Approved", row, 5);
     
     JOptionPane.showMessageDialog(this, "Loan Approved!");
     
@@ -428,7 +431,7 @@ public class AdminPanell extends javax.swing.JFrame {
         
         if (row >= 0){
             
-    SSSData.loans.setValueAt("Rejected", row, 5);
+    loans.setValueAt("Rejected", row, 5);
     
     JOptionPane.showMessageDialog(this, "Loan Rejected!");
     
