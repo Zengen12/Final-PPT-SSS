@@ -17,7 +17,10 @@ public class MemberDashboardFrame extends JFrame {
 
     private final JPanel contentCardPanel;
     private final CardLayout cardLayout;
-    
+
+    private JLabel headerWelcomeLabel;
+    private DefaultTableModel profileTableModel;
+
     private JLabel profileTabLabel;
     private JLabel contributionsTabLabel;
     private JLabel loanTabLabel;
@@ -52,7 +55,7 @@ public class MemberDashboardFrame extends JFrame {
 
         mainContainer.add(whiteCardSection, BorderLayout.NORTH);
         add(mainContainer, BorderLayout.CENTER);
-        
+
         switchTab("PROFILE");
     }
 
@@ -62,16 +65,16 @@ public class MemberDashboardFrame extends JFrame {
         header.setPreferredSize(new Dimension(0, 68));
         header.setBorder(new EmptyBorder(14, 24, 14, 24));
 
-        JLabel titleLabel = new JLabel("Welcome, Juan Dela Cruz");
-        titleLabel.setForeground(Color.WHITE);
-        titleLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        headerWelcomeLabel = new JLabel("Welcome, Juan Dela Cruz");
+        headerWelcomeLabel.setForeground(Color.WHITE);
+        headerWelcomeLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
 
         RoundedButton logoutBtn = new RoundedButton("Logout", Color.WHITE, TEXT_DARK, null, 8);
         logoutBtn.setFont(new Font("SansSerif", Font.BOLD, 13));
         logoutBtn.setPreferredSize(new Dimension(86, 36));
         logoutBtn.addActionListener(e -> JOptionPane.showMessageDialog(this, "Logging out..."));
 
-        header.add(titleLabel, BorderLayout.WEST);
+        header.add(headerWelcomeLabel, BorderLayout.WEST);
         header.add(logoutBtn, BorderLayout.EAST);
         return header;
     }
@@ -99,30 +102,31 @@ public class MemberDashboardFrame extends JFrame {
         JLabel label = new JLabel(text);
         label.setFont(new Font("SansSerif", Font.BOLD, 13));
         label.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        
+
         label.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 switchTab(cardName);
             }
         });
-        
+
         return label;
     }
 
     private void switchTab(String cardName) {
         cardLayout.show(contentCardPanel, cardName);
-        
+
         updateTabStyles(profileTabLabel, false);
         updateTabStyles(contributionsTabLabel, false);
         updateTabStyles(loanTabLabel, false);
 
-        if (null != cardName)
-        switch (cardName) {
-            case "PROFILE" -> updateTabStyles(profileTabLabel, true);
-            case "CONTRIBUTIONS" -> updateTabStyles(contributionsTabLabel, true);
-            case "LOAN" -> updateTabStyles(loanTabLabel, true);
-            default -> {
+        if (null != cardName) {
+            switch (cardName) {
+                case "PROFILE" -> updateTabStyles(profileTabLabel, true);
+                case "CONTRIBUTIONS" -> updateTabStyles(contributionsTabLabel, true);
+                case "LOAN" -> updateTabStyles(loanTabLabel, true);
+                default -> {
+                }
             }
         }
     }
@@ -155,21 +159,21 @@ public class MemberDashboardFrame extends JFrame {
                 {"Contact Number", "09171234567"}
         };
 
-        DefaultTableModel tableModel = new DefaultTableModel(data, columns) {
+        profileTableModel = new DefaultTableModel(data, columns) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
 
-        JTable profileTable = new JTable(tableModel);
+        JTable profileTable = new JTable(profileTableModel);
         profileTable.setRowHeight(44);
         profileTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
         profileTable.setForeground(TEXT_DARK);
         profileTable.setShowVerticalLines(false);
         profileTable.setShowHorizontalLines(true);
         profileTable.setGridColor(BORDER_GRAY);
-        profileTable.setSelectionBackground(Color.WHITE); 
+        profileTable.setSelectionBackground(Color.WHITE);
         profileTable.setSelectionForeground(TEXT_DARK);
         profileTable.setFillsViewportHeight(true);
 
@@ -199,14 +203,82 @@ public class MemberDashboardFrame extends JFrame {
         JPanel tableBox = new JPanel(new BorderLayout());
         tableBox.setBackground(Color.WHITE);
         tableBox.setBorder(new RoundedBorder(BORDER_GRAY, 8));
-        tableBox.setMaximumSize(new Dimension(820, 220));
-        tableBox.setPreferredSize(new Dimension(820, 220));
+        tableBox.setMaximumSize(new Dimension(820, 222));
+        tableBox.setPreferredSize(new Dimension(820, 222));
         tableBox.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         tableBox.add(profileTable, BorderLayout.CENTER);
 
+        JPanel actionBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        actionBar.setBackground(Color.WHITE);
+        actionBar.setMaximumSize(new Dimension(820, 40));
+        actionBar.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        RoundedButton editProfileBtn = new RoundedButton(
+                "Edit Profile", TAB_ACTIVE_BLUE, Color.WHITE, null, 8);
+        editProfileBtn.setFont(new Font("SansSerif", Font.BOLD, 13));
+        editProfileBtn.setPreferredSize(new Dimension(124, 36));
+        editProfileBtn.addActionListener(e -> openEditProfileDialog());
+
+        actionBar.add(editProfileBtn);
+
         body.add(tableBox);
+        body.add(Box.createRigidArea(new Dimension(0, 16)));
+        body.add(actionBar);
         return body;
+    }
+
+    private void openEditProfileDialog() {
+        String currentName = String.valueOf(profileTableModel.getValueAt(1, 1));
+        String currentEmail = String.valueOf(profileTableModel.getValueAt(3, 1));
+        String currentContact = String.valueOf(profileTableModel.getValueAt(4, 1));
+
+        JTextField nameField = new JTextField(currentName, 24);
+        JTextField emailField = new JTextField(currentEmail, 24);
+        JTextField contactField = new JTextField(currentContact, 24);
+
+        JPanel formPanel = new JPanel(new GridLayout(0, 2, 10, 10));
+        formPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
+        formPanel.add(new JLabel("Full Name:"));
+        formPanel.add(nameField);
+        formPanel.add(new JLabel("Email:"));
+        formPanel.add(emailField);
+        formPanel.add(new JLabel("Contact Number:"));
+        formPanel.add(contactField);
+
+        while (true) {
+            int result = JOptionPane.showConfirmDialog(
+                    this,
+                    formPanel,
+                    "Edit Profile",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE
+            );
+
+            if (result != JOptionPane.OK_OPTION) {
+                return;
+            }
+
+            String updatedName = nameField.getText().trim();
+            String updatedEmail = emailField.getText().trim();
+            String updatedContact = contactField.getText().trim();
+
+            if (updatedName.isEmpty() || updatedEmail.isEmpty() || updatedContact.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Full Name, Email, and Contact Number cannot be empty.",
+                        "Validation Error",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                continue;
+            }
+
+            profileTableModel.setValueAt(updatedName, 1, 1);
+            profileTableModel.setValueAt(updatedEmail, 3, 1);
+            profileTableModel.setValueAt(updatedContact, 4, 1);
+            headerWelcomeLabel.setText("Welcome, " + updatedName);
+            return;
+        }
     }
 
     private JPanel createMyContributionsBody() {
