@@ -1,5 +1,9 @@
 package sss_loginsystem;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class LoginForm extends javax.swing.JFrame {
 
     private static final String DEMO_USER = "";
@@ -8,6 +12,21 @@ public class LoginForm extends javax.swing.JFrame {
 
     public LoginForm() {
         initComponents();
+        setTitle("Login");
+    }
+
+    private void writeToFile(String textToSave) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("registrations.txt", true))) {
+            writer.write(textToSave);
+            writer.newLine();
+        } catch (IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Error saving file: " + e.getMessage(),
+                    "File Error",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -63,7 +82,7 @@ public class LoginForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(240, 31, 31));
 
-        jPanel2.setBackground(new java.awt.Color(40, 40, 198));
+        jPanel2.setBackground(new java.awt.Color(16, 16, 142));
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/SSS Orbital Star Logo.png"))); // NOI18N
@@ -78,7 +97,7 @@ public class LoginForm extends javax.swing.JFrame {
             }
         });
 
-        jLabel3.setText("UserID");
+        jLabel3.setText("Username");
 
         jLabel4.setText("Password");
 
@@ -312,6 +331,116 @@ public class LoginForm extends javax.swing.JFrame {
         jTextField1.requestFocus();
     }
 
+    public static class MemberProfile {
+
+        private String userId;
+        private String fullName;
+        private String sssNumber;
+        private String dob;
+        private String mobile;
+        private String email;
+
+        public MemberProfile() {
+            this("", "", "", "", "", "");
+        }
+
+        public MemberProfile(String userId, String fullName, String sssNumber,
+                String dob, String mobile, String email) {
+            this.userId = userId;
+            this.fullName = fullName;
+            this.sssNumber = sssNumber;
+            this.dob = dob;
+            this.mobile = mobile;
+            this.email = email;
+        }
+
+        public String getUserId() {
+            return userId;
+        }
+
+        public void setUserId(String userId) {
+            this.userId = userId;
+        }
+
+        public String getFullName() {
+            return fullName;
+        }
+
+        public void setFullName(String fullName) {
+            this.fullName = fullName;
+        }
+
+        public String getSssNumber() {
+            return sssNumber;
+        }
+
+        public void setSssNumber(String sssNumber) {
+            this.sssNumber = sssNumber;
+        }
+
+        public String getDob() {
+            return dob;
+        }
+
+        public void setDob(String dob) {
+            this.dob = dob;
+        }
+
+        public String getMobile() {
+            return mobile;
+        }
+
+        public void setMobile(String mobile) {
+            this.mobile = mobile;
+        }
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+    }
+
+    private MemberProfile loadMemberProfile(String targetUserId) {
+        MemberProfile profile = new MemberProfile();
+        profile.userId = targetUserId;
+
+        java.io.File file = new java.io.File("Registrations.txt");
+        if (!file.exists()) {
+            return profile;
+        }
+
+        MemberProfile current = new MemberProfile();
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("SSS Number: ")) {
+                    current.sssNumber = line.substring("SSS Number: ".length()).trim();
+                } else if (line.startsWith("Full Name: ")) {
+                    current.fullName = line.substring("Full Name: ".length()).trim();
+                } else if (line.startsWith("Date of Birth: ")) {
+                    current.dob = line.substring("Date of Birth: ".length()).trim();
+                } else if (line.startsWith("Mobile Number: ")) {
+                    current.mobile = line.substring("Mobile Number: ".length()).trim();
+                } else if (line.startsWith("Email Address: ")) {
+                    current.email = line.substring("Email Address: ".length()).trim();
+                } else if (line.startsWith("User ID: ")) {
+                    current.userId = line.substring("User ID: ".length()).trim();
+                } else if (line.startsWith("============================")) {
+                    if (!current.userId.isEmpty() && current.userId.equals(targetUserId)) {
+                        return current;
+                    }
+                    current = new MemberProfile();
+                }
+            }
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+        return profile;
+    }
+
     private void loginAccount() {
         if (!validateLoginInput()) {
             return;
@@ -330,7 +459,13 @@ public class LoginForm extends javax.swing.JFrame {
                     "Login Successful",
                     javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
-            clearLoginForm();
+            MemberProfile p = loadMemberProfile(username);
+            MemberPanel memberPanel = new MemberPanel(
+                    p.getUserId(), p.getFullName(), p.getSssNumber(), p.getEmail(), p.getMobile(), p.getDob()
+            );
+            memberPanel.setVisible(true);
+            memberPanel.setLocationRelativeTo(null);
+            this.dispose();
 
         } else {
             javax.swing.JOptionPane.showMessageDialog(

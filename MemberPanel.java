@@ -1,5 +1,4 @@
-package com.mycompany.memberpanel.java;
-  
+package sss_loginsystem;
 
 import java.awt.*;
 import java.time.LocalDate;
@@ -12,9 +11,14 @@ public class MemberPanel extends JFrame {
     private final Color NAVY = new Color(15, 44, 94);
     private final Color BLUE_ACCENT = new Color(24, 100, 171);
     private final Color BG_LIGHT = new Color(245, 247, 250);
-    private DefaultTableModel profileTableModel; 
+    private DefaultTableModel profileTableModel;
     private JLabel welcomeLabel;
     private String fullName;
+    private String userId;
+    private String sssNumber;
+    private String email;
+    private String mobile;
+    private String dob;
 
     public MemberPanel(String userId, String fullName, String sssNumber, String email, String mobile, String dob) {
         setTitle("MemberPanel");
@@ -23,7 +27,12 @@ public class MemberPanel extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
         getContentPane().setBackground(BG_LIGHT);
-
+        this.userId = userId;
+        this.fullName = fullName;
+        this.sssNumber = sssNumber;
+        this.email = email;
+        this.mobile = mobile;
+        this.dob = dob;
         // 1. Top Header Bar
         add(createHeader(), BorderLayout.NORTH);
 
@@ -48,7 +57,7 @@ public class MemberPanel extends JFrame {
         header.setBackground(NAVY);
         header.setBorder(new EmptyBorder(18, 25, 18, 25));
 
-        JLabel welcomeLabel = new JLabel("Welcome: " + fullName); 
+        JLabel welcomeLabel = new JLabel("Welcome: " + fullName);
         welcomeLabel.setForeground(Color.WHITE);
         welcomeLabel.setFont(new Font("Tahoma", Font.BOLD, 18));
 
@@ -72,27 +81,26 @@ public class MemberPanel extends JFrame {
         panel.setBorder(new EmptyBorder(20, 10, 20, 10));
 
         String[][] profileData = {
-            {"Member ID", "1"},
-            {"Full Name", "Juan Dela Cruz"},
-            {"SS Number", "33-1234567-8"},
-            {"Email", "juan@email.com"},
-            {"Contact Number", "09171234567"}
+            {"User ID", userId},
+            {"Full Name", fullName},
+            {"SS Number", sssNumber},
+            {"Email", email},
+            {"Contact Number", mobile},
+            {"Date of Birth", dob}
         };
         String[] columns = {"Field", "Details"};
 
-        JTable table = new JTable(new DefaultTableModel(profileData, columns) {
+        profileTableModel = new DefaultTableModel(profileData, columns) {
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
-        });
-        
-        
-        JTable Table = new JTable (profileTableModel);
+        };
+
+        JTable table = new JTable(profileTableModel);
         table.setRowHeight(36);
         table.setFont(new Font("Arial", Font.PLAIN, 14));
-        table.setTableHeader(null); // Clean look like the screenshot
-
+        table.setTableHeader(null);
         JScrollPane scroll = new JScrollPane(table);
         scroll.setPreferredSize(new Dimension(600, 200));
 
@@ -103,9 +111,9 @@ public class MemberPanel extends JFrame {
         panel.add(wrapper, BorderLayout.NORTH);
         return panel;
     }
-    
-    private void openEditProfileDialog(){
-       String currentName = String.valueOf(profileTableModel.getValueAt(1, 1));
+
+    private void openEditProfileDialog() {
+        String currentName = String.valueOf(profileTableModel.getValueAt(1, 1));
         String currentEmail = String.valueOf(profileTableModel.getValueAt(3, 1));
         String currentContact = String.valueOf(profileTableModel.getValueAt(4, 1));
 
@@ -121,7 +129,7 @@ public class MemberPanel extends JFrame {
         formPanel.add(emailField);
         formPanel.add(new JLabel("Contact Number:"));
         formPanel.add(contactField);
-        
+
         while (true) {
             int result = JOptionPane.showConfirmDialog(
                     this,
@@ -146,7 +154,7 @@ public class MemberPanel extends JFrame {
                         "Validation Error",
                         JOptionPane.WARNING_MESSAGE
                 );
-        continue;
+                continue;
             }
 
             profileTableModel.setValueAt(updatedName, 1, 1);
@@ -163,13 +171,12 @@ public class MemberPanel extends JFrame {
         panel.setBorder(new EmptyBorder(20, 10, 20, 10));
 
         String[] cols = {"Contribution ID", "Month", "Amount", "Status"};
-        
 
-        JTable table = new JTable(new DefaultTableModel(cols,0){
-        @Override 
-                public boolean isCellEditable( int row, int column){
-        return false; 
-    }
+        JTable table = new JTable(new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         });
         table.setRowHeight(30);
         table.getTableHeader().setReorderingAllowed(false);
@@ -210,11 +217,11 @@ public class MemberPanel extends JFrame {
 
         // Table below form
         String[] cols = {"Loan ID", "Type", "Amount", "Date", "Status"};
-        DefaultTableModel tableModel = new DefaultTableModel(cols, 0){
-        @Override 
-                public boolean isCellEditable(int row, int column){
-        return false;
-    }
+        DefaultTableModel tableModel = new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
         JTable loanTable = new JTable(tableModel);
         loanTable.setRowHeight(32);
@@ -253,16 +260,16 @@ public class MemberPanel extends JFrame {
         panel.add(new JScrollPane(loanTable), BorderLayout.CENTER);
         return panel;
     }
- private static double loanRate(String loanType){
-     switch (loanType){
-         case "Emergency Loan ": 
-             return.050;
-         case "Multi-purpose Loan" 
-                 : return 0.80; 
-         default:
-             return 1.00; 
-     }
- }
-   
-}
 
+    private static double loanRate(String loanType) {
+        switch (loanType) {
+            case "Emergency Loan ":
+                return .050;
+            case "Multi-purpose Loan":
+                return 0.80;
+            default:
+                return 1.00;
+        }
+    }
+
+}
