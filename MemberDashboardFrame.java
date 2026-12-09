@@ -120,7 +120,7 @@ public class MemberDashboardFrame extends JFrame {
         updateTabStyles(contributionsTabLabel, false);
         updateTabStyles(loanTabLabel, false);
 
-        if (null != cardName) {
+        if (cardName != null) {
             switch (cardName) {
                 case "PROFILE" -> updateTabStyles(profileTabLabel, true);
                 case "CONTRIBUTIONS" -> updateTabStyles(contributionsTabLabel, true);
@@ -145,8 +145,9 @@ public class MemberDashboardFrame extends JFrame {
     }
 
     private JPanel createMyProfileBody() {
-        JPanel body = new JPanel();
-        body.setLayout(new BoxLayout(body, BoxLayout.Y_AXIS));
+        final int tableWidth = 520;
+
+        JPanel body = new JPanel(new BorderLayout());
         body.setBackground(Color.WHITE);
         body.setBorder(new EmptyBorder(24, 24, 24, 24));
 
@@ -176,7 +177,6 @@ public class MemberDashboardFrame extends JFrame {
         profileTable.setSelectionBackground(Color.WHITE);
         profileTable.setSelectionForeground(TEXT_DARK);
         profileTable.setFillsViewportHeight(true);
-
         profileTable.setTableHeader(null);
 
         profileTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
@@ -197,22 +197,17 @@ public class MemberDashboardFrame extends JFrame {
             }
         });
 
-        profileTable.getColumnModel().getColumn(0).setPreferredWidth(200);
-        profileTable.getColumnModel().getColumn(1).setPreferredWidth(620);
+        profileTable.getColumnModel().getColumn(0).setPreferredWidth(150);
+        profileTable.getColumnModel().getColumn(1).setPreferredWidth(370);
 
         JPanel tableBox = new JPanel(new BorderLayout());
         tableBox.setBackground(Color.WHITE);
         tableBox.setBorder(new RoundedBorder(BORDER_GRAY, 8));
-        tableBox.setMaximumSize(new Dimension(820, 222));
-        tableBox.setPreferredSize(new Dimension(820, 222));
-        tableBox.setAlignmentX(Component.LEFT_ALIGNMENT);
-
+        tableBox.setPreferredSize(new Dimension(tableWidth, 222));
         tableBox.add(profileTable, BorderLayout.CENTER);
 
-        JPanel actionBar = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        actionBar.setBackground(Color.WHITE);
-        actionBar.setMaximumSize(new Dimension(820, 40));
-        actionBar.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JPanel buttonCenterPanel = new JPanel(new GridBagLayout());
+        buttonCenterPanel.setBackground(Color.WHITE);
 
         RoundedButton editProfileBtn = new RoundedButton(
                 "Edit Profile", TAB_ACTIVE_BLUE, Color.WHITE, null, 8);
@@ -220,11 +215,10 @@ public class MemberDashboardFrame extends JFrame {
         editProfileBtn.setPreferredSize(new Dimension(124, 36));
         editProfileBtn.addActionListener(e -> openEditProfileDialog());
 
-        actionBar.add(editProfileBtn);
+        buttonCenterPanel.add(editProfileBtn);
 
-        body.add(tableBox);
-        body.add(Box.createRigidArea(new Dimension(0, 16)));
-        body.add(actionBar);
+        body.add(tableBox, BorderLayout.WEST);
+        body.add(buttonCenterPanel, BorderLayout.CENTER);
         return body;
     }
 
