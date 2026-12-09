@@ -1,5 +1,6 @@
+package com.mycompany.memberpanel.java;
+  
 
-package com.mycompany.memberpanel;
 import java.awt.*;
 import java.time.LocalDate;
 import javax.swing.*;
@@ -11,8 +12,11 @@ public class MemberPanel extends JFrame {
     private final Color NAVY = new Color(15, 44, 94);
     private final Color BLUE_ACCENT = new Color(24, 100, 171);
     private final Color BG_LIGHT = new Color(245, 247, 250);
+    private DefaultTableModel profileTableModel; 
+    private JLabel welcomeLabel;
+    private String fullName;
 
-    public MemberPanel() {
+    public MemberPanel(String userId, String fullName, String sssNumber, String email, String mobile, String dob) {
         setTitle("MemberPanel");
         setSize(950, 620);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -44,7 +48,7 @@ public class MemberPanel extends JFrame {
         header.setBackground(NAVY);
         header.setBorder(new EmptyBorder(18, 25, 18, 25));
 
-        JLabel welcomeLabel = new JLabel("Welcome, SSS");
+        JLabel welcomeLabel = new JLabel("Welcome: " + fullName); 
         welcomeLabel.setForeground(Color.WHITE);
         welcomeLabel.setFont(new Font("Tahoma", Font.BOLD, 18));
 
@@ -53,7 +57,7 @@ public class MemberPanel extends JFrame {
         logoutBtn.setForeground(Color.BLACK);
         logoutBtn.setFocusPainted(false);
         logoutBtn.addActionListener(e -> {
-        JOptionPane.showMessageDialog(this, "Logged out!");
+            JOptionPane.showMessageDialog(this, "Logged out!");
             dispose();
         });
 
@@ -68,12 +72,11 @@ public class MemberPanel extends JFrame {
         panel.setBorder(new EmptyBorder(20, 10, 20, 10));
 
         String[][] profileData = {
-            {"Member ID", "SSS-001"},
+            {"Member ID", "1"},
             {"Full Name", "Juan Dela Cruz"},
-            {"SS Number", "00-1234567-8"},
-            {"Email", "juan@mail.com"},
-            {"Contact Number", "09123456789"}
-       
+            {"SS Number", "33-1234567-8"},
+            {"Email", "juan@email.com"},
+            {"Contact Number", "09171234567"}
         };
         String[] columns = {"Field", "Details"};
 
@@ -83,6 +86,9 @@ public class MemberPanel extends JFrame {
                 return false;
             }
         });
+        
+        
+        JTable Table = new JTable (profileTableModel);
         table.setRowHeight(36);
         table.setFont(new Font("Arial", Font.PLAIN, 14));
         table.setTableHeader(null); // Clean look like the screenshot
@@ -97,6 +103,59 @@ public class MemberPanel extends JFrame {
         panel.add(wrapper, BorderLayout.NORTH);
         return panel;
     }
+    
+    private void openEditProfileDialog(){
+       String currentName = String.valueOf(profileTableModel.getValueAt(1, 1));
+        String currentEmail = String.valueOf(profileTableModel.getValueAt(3, 1));
+        String currentContact = String.valueOf(profileTableModel.getValueAt(4, 1));
+
+        JTextField nameField = new JTextField(currentName, 24);
+        JTextField emailField = new JTextField(currentEmail, 24);
+        JTextField contactField = new JTextField(currentContact, 24);
+
+        JPanel formPanel = new JPanel(new GridLayout(0, 2, 10, 10));
+        formPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
+        formPanel.add(new JLabel("Full Name:"));
+        formPanel.add(nameField);
+        formPanel.add(new JLabel("Email:"));
+        formPanel.add(emailField);
+        formPanel.add(new JLabel("Contact Number:"));
+        formPanel.add(contactField);
+        
+        while (true) {
+            int result = JOptionPane.showConfirmDialog(
+                    this,
+                    formPanel,
+                    "Edit Profile",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE
+            );
+
+            if (result != JOptionPane.OK_OPTION) {
+                return;
+            }
+
+            String updatedName = nameField.getText().trim();
+            String updatedEmail = emailField.getText().trim();
+            String updatedContact = contactField.getText().trim();
+
+            if (updatedName.isEmpty() || updatedEmail.isEmpty() || updatedContact.isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Full Name, Email, and Contact Number cannot be empty.",
+                        "Validation Error",
+                        JOptionPane.WARNING_MESSAGE
+                );
+        continue;
+            }
+
+            profileTableModel.setValueAt(updatedName, 1, 1);
+            profileTableModel.setValueAt(updatedEmail, 3, 1);
+            profileTableModel.setValueAt(updatedContact, 4, 1);
+            welcomeLabel.setText("Welcome, " + updatedName);
+            return;
+        }
+    }
 
     private JPanel createContributionsTab() {
         JPanel panel = new JPanel(new BorderLayout());
@@ -104,13 +163,16 @@ public class MemberPanel extends JFrame {
         panel.setBorder(new EmptyBorder(20, 10, 20, 10));
 
         String[] cols = {"Contribution ID", "Month", "Amount", "Status"};
-        Object[][] rows = {
-            {"", "", "", ""},
-            {"", "", "", ""}
-        };
+        
 
-        JTable table = new JTable(new DefaultTableModel(rows, cols));
+        JTable table = new JTable(new DefaultTableModel(cols,0){
+        @Override 
+                public boolean isCellEditable( int row, int column){
+        return false; 
+    }
+        });
         table.setRowHeight(30);
+        table.getTableHeader().setReorderingAllowed(false);
         panel.add(new JScrollPane(table), BorderLayout.CENTER);
         return panel;
     }
@@ -135,7 +197,7 @@ public class MemberPanel extends JFrame {
 
         JPanel amountGroup = new JPanel(new GridLayout(2, 1, 0, 4));
         amountGroup.setBackground(Color.WHITE);
-        JTextField amountField = new JTextField("");
+        JTextField amountField = new JTextField("5000.00");
         amountField.setPreferredSize(new Dimension(180, 35));
         amountGroup.add(new JLabel("Amount"));
         amountGroup.add(amountField);
@@ -148,9 +210,12 @@ public class MemberPanel extends JFrame {
 
         // Table below form
         String[] cols = {"Loan ID", "Type", "Amount", "Date", "Status"};
-        DefaultTableModel tableModel = new DefaultTableModel(cols, 0);
-        tableModel.addRow(new Object[]{"1", "", "", "", ""});
-
+        DefaultTableModel tableModel = new DefaultTableModel(cols, 0){
+        @Override 
+                public boolean isCellEditable(int row, int column){
+        return false;
+    }
+        };
         JTable loanTable = new JTable(tableModel);
         loanTable.setRowHeight(32);
 
@@ -167,7 +232,7 @@ public class MemberPanel extends JFrame {
                 String formattedAmount = String.format("%.2f", amount);
                 String today = LocalDate.now().toString();
 
-                tableModel.addRow(new Object[]{nextId, type, formattedAmount, today, ""});
+                tableModel.addRow(new Object[]{nextId, type, formattedAmount, today, "Pending"});
                 JOptionPane.showMessageDialog(this, "Loan application submitted!");
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Please enter a valid number for Amount.");
@@ -188,8 +253,16 @@ public class MemberPanel extends JFrame {
         panel.add(new JScrollPane(loanTable), BorderLayout.CENTER);
         return panel;
     }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new MemberPanel().setVisible(true));
-    }
+ private static double loanRate(String loanType){
+     switch (loanType){
+         case "Emergency Loan ": 
+             return.050;
+         case "Multi-purpose Loan" 
+                 : return 0.80; 
+         default:
+             return 1.00; 
+     }
+ }
+   
 }
+
